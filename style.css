@@ -1,0 +1,95 @@
+body {
+   margin: 0;
+   height: 100vh;
+   background: linear-gradient(to bottom, #ffe6f0, #fff);
+   overflow: hidden;
+   position: relative;
+   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+#canvas {
+position: absolute;
+inset: 0;
+pointer-events: none;
+}
+
+.mensagem {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Great Vibes', cursive;
+    font-size: 3em;
+    color: #d63384;
+    text-shadow: 2px 2px 8px rgba(255, 182, 193, 0.7);
+    text-align: center;
+    z-index: 5;
+}
+
+.petala {
+position: absolute;
+width: 32px;
+height: 32px;
+background-size: cover;
+opacity: 0.9;
+will-change: transform;
+z-index: 1;
+animation-timing-function: linear;
+animation-iteration-count: infinite;
+}
+
+.petala1 {background-image: url(Cerejeira\ 1.png);}
+.petala2 {background-image: url(Cerejeira\ 2.png);}
+.petala3 {background-image: url(Cerejeira\ 3.png);}
+.petala4 {background-image: url(Cerejeira\ 4.png);}
+
+@keyframes vento-direita {
+    0% {transform: translateY(-10vh) translateX(0) rotate(0deg);}
+    25% {transform: translateY(25vh) translateX(40px) rotate(90deg);}
+    50% {transform: translateY(55vh) translateX(80px) rotate(180deg);}
+    75% {transform: translateY(85vh) translateX(40px) rotate(270deg);}
+    100% {transform: translateY(115vh) translateX(0) rotate(360deg);}
+}
+
+@keyframes vento-esquerda {
+     0% {transform: translateY(-10vh) translateX(0) rotate(0deg);}
+    25% {transform: translateY(25vh) translateX(40px) rotate(90deg);}
+    50% {transform: translateY(55vh) translateX(80px) rotate(180deg);}
+    75% {transform: translateY(85vh) translateX(40px) rotate(270deg);}
+    100% {transform: translateY(115vh) translateX(0) rotate(360deg);}
+}
+
+@keyframes flutuar {
+    0%, 100% {filter: drop-shadow(0 0 0 rgba(0,0,0,0.15));}
+    50% {filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.1));}
+}
+
+.bg-music {
+    height: 35px;
+}
+
+.foto-centro {
+position: absolute;
+top: 65%;
+left: 50%;
+transform: translate(-50%, -50%);
+z-index: 4;
+}
+
+.foto-centro img {
+width: 280px;
+border-radius: 20px;
+box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+animation: pulsar 3s infinite ease-in-out, brilho 4s infinite alternate;
+}
+
+@keyframes pulsar {
+    0% { transform: scale(1);}
+    50% { transform: scale(1.03);}
+    100% {transform: scale(1);}
+}
+
+@keyframes brilho {
+    from { box-shadow: 0 0 10px rgba(255, 182, 193, 0.6);}
+    to {box-shadow: 0 0 25px rgba(255, 185, 180, 0.9);}
+}
